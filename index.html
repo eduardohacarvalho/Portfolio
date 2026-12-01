@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfólio e Currículo Profissional de Eduardo Carvalho - Desenvolvedor Backend / Full Stack Java.">
+    <meta name="description" content="Portfólio e Currículo Profissional de Eduardo Carvalho - Desenvolvedor Full Stack / Backend Java com foco em Engenharia de Software Assistida por Agentes de IA.">
     <title>Eduardo Carvalho - Portfólio & Currículo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,10 +65,14 @@
             <!-- 3. PROJETOS DEV -->
             <section id="projetos">
                 <h2>{{ t.secoes.projetosDev }}</h2>
-                <div v-for="(proj, index) in t.projetosDev" :key="index" class="project-card">
+                <div v-for="(proj, index) in t.projetosDev" :key="index" class="project-card" :class="{ featured: proj.destaque }">
                     <div class="project-header">
-                        <span class="project-title">{{ proj.titulo }}</span>
-                        <a :href="proj.link" target="_blank" class="btn-link">{{ t.btnRepo }} &rarr;</a>
+                        <div class="project-title-group">
+                            <span class="project-title">{{ proj.titulo }}</span>
+                            <span v-if="proj.badge" class="project-badge">{{ proj.badge }}</span>
+                        </div>
+                        <a v-if="proj.link" :href="proj.link" target="_blank" rel="noopener noreferrer" class="btn-link">{{ proj.linkLabel || t.btnRepo }} &rarr;</a>
+                        <span v-else-if="proj.linkLabel" class="btn-link btn-link-static">{{ proj.linkLabel }}</span>
                     </div>
                     <p class="project-desc" style="white-space: pre-line;">{{ proj.descricao }}</p>
                 </div>
@@ -258,18 +262,18 @@
                         btnRepo: 'Acessar repositório',
                         btnCv: 'Baixar CV',
                         btnCvDownload: 'Baixar Currículo em PDF',
-                        sobreP1: 'Sou <strong>Eduardo Henrique Alves de Carvalho</strong>, atuando como <strong>Desenvolvedor Backend / Full Stack Java Júnior</strong>. Unifico minha base sólida em Administração pela Universidade de Pernambuco (UPE) com especializações práticas em tecnologia. Atualmente, busco aprimoramento técnico cursando Pós-graduação em Engenharia de Software (Anhanguera), Técnico em Informática para Internet (SENAI PE) e participando da Residência Tecnológica do Porto Digital.',
-                        sobreP2: 'Minha vivência anterior em gestão corporativa, contratos, logística e processos no Sebrae/PE e na UPE me proporciona facilidade para entender dores de negócio, arquitetar soluções eficientes e dialogar com stakeholders. No desenvolvimento, meu foco é na criação de APIs RESTful com Spring Boot, integração de bancos de dados relacionais e NoSQL, e aplicação de boas práticas de arquitetura.',
+                        sobreP1: 'Sou <strong>Eduardo Henrique Alves de Carvalho</strong>, atuando como <strong>Desenvolvedor Full Stack / Backend Java</strong> com foco em <strong>Engenharia de Software Assistida por Agentes de IA</strong>. Unifico minha base sólida em Administração pela Universidade de Pernambuco (UPE) com especializações práticas em tecnologia: Pós-graduação em Engenharia de Software (Anhanguera), Técnico em Informática para Internet (SENAI PE) e Residência Tecnológica do Porto Digital.',
+                        sobreP2: 'Minha vivência anterior em gestão corporativa, licitações, contratos e processos no Sebrae/PE e na UPE me permite traduzir dores reais de negócio em arquiteturas escaláveis. Na engenharia de software, integro <strong>agentes de IA de ponta a ponta no ciclo de desenvolvimento</strong> e construo <strong>soluções com IA aplicada (RAG, LLMs e EvalOps)</strong> — unindo Java/Spring Boot, Python, PostgreSQL e Frontend Web em entregas robustas como a plataforma <strong>CLYO</strong> e o SaaS <strong>Crivex</strong>.',
                         stacks: [
-                            { categoria: 'Linguagens & Frameworks', itens: ['Java 17', 'Python', 'Spring Boot', 'Spring Data JPA', 'Hibernate', 'Spring Security'] },
-                            { categoria: 'Desenvolvimento Web', itens: ['HTML5', 'CSS3', 'Bootstrap', 'Vue.js (Básico)'] },
-                            { categoria: 'Segurança & Autenticação', itens: ['JWT (JSON Web Token)', 'Spring Security'] },
-                            { categoria: 'Bancos de Dados', itens: ['PostgreSQL', 'MySQL', 'MongoDB', 'H2 Database'] },
-                            { categoria: 'Gerenciamento & Build', itens: ['Maven'] },
-                            { categoria: 'Ferramentas & Versionamento', itens: ['Git', 'GitHub', 'Postman', 'Docker (Básico)'] }
+                            { categoria: 'IA & Engenharia Agêntica', itens: ['Desenvolvimento Assistido por Agentes de IA', 'RAG Híbrido (BM25 + Embeddings)', 'Google Gemini', 'Langfuse & EvalOps', 'Engenharia de Prompt & Contexto', 'Arquitetura, Testes & Docs com IA'] },
+                            { categoria: 'Linguagens & Frameworks', itens: ['Java 17 / 21', 'Python', 'Spring Boot', 'Spring Data JPA', 'Hibernate', 'Spring Security'] },
+                            { categoria: 'Desenvolvimento Web', itens: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'Bootstrap', 'Vue.js (Básico)'] },
+                            { categoria: 'Segurança & Autenticação', itens: ['JWT (JSON Web Token)', 'Spring Security', 'RBAC & Multi-Tenant', 'Rate Limiting (Bucket4j & Caffeine)', 'Cloudflare Turnstile'] },
+                            { categoria: 'Bancos de Dados', itens: ['PostgreSQL / pgvector', 'MySQL', 'MongoDB', 'H2 Database'] },
+                            { categoria: 'Infraestrutura, Build & Docs', itens: ['Maven', 'Docker & Docker Compose', 'Nginx', 'S3 / R2 Storage', 'OpenAPI / Swagger', 'Git & GitHub', 'Postman'] }
                         ],
                         softSkills: [
-                            'Comunicação assertiva', 'Visão de processos & negócios', 'Trabalho em equipe', 
+                            'Liderança técnica (Tech Lead)', 'Engenharia assistida por IA', 'Comunicação assertiva', 'Visão de processos & negócios', 'Trabalho em equipe', 
                             'Resolução de problemas', 'Proatividade', 'Pensamento analítico', 'Resiliência', 'Adaptabilidade'
                         ],
                         formacaoAcademica: [
@@ -350,6 +354,22 @@
                         ],
                         projetosDev: [
                             {
+                                titulo: 'CLYO — Passaporte Digital Mundo SENAI (Fullstack & Tech Lead)',
+                                badge: 'Destaque · Produção & IA',
+                                destaque: true,
+                                link: 'https://youtu.be/PbmAHX9ZSv8',
+                                linkLabel: 'Assistir demonstração',
+                                descricao: `Plataforma web oficial desenvolvida para digitalizar a jornada de 5.000 a 10.000 participantes no evento Mundo SENAI (Recife - PE), substituindo passaportes físicos por check-in em tempo real e gamificação de circuitos.\n• Atuação como Fullstack Engineer & Tech Lead: arquitetura ponta a ponta, modelagem PostgreSQL, integração API/Frontend, motor de cálculo de elegibilidade e regras de negócio do passaporte\n• Desenvolvimento potencializado por agentes de IA no apoio à arquitetura, refatoração de código, criação de testes automatizados (JUnit 5/MockMvc), guia de integração da API e manual administrativo\n• Check-in instantâneo via leitor de QR Code no navegador com validação de janela de horário no servidor, prevenção de duplicidade e acompanhamento em tempo real dos circuitos temáticos\n• Painel Administrativo e Núcleo de Apoio com métricas ao vivo, check-in manual de contingência, logs de auditoria, exportação de relatórios e adequação à LGPD\n• Segurança e escala: Spring Security + JWT (perfis USER, STAFF e ADMIN), Rate Limiting com Bucket4j + Caffeine, Cloudflare Turnstile, recuperação de senha via SMTP, Docker Compose e Nginx\n• Tecnologias: Java 21 · Spring Boot · Spring Security · JWT · PostgreSQL · Bucket4j · Swagger/OpenAPI · Docker Compose · Nginx · HTML5/CSS3/JS`
+                            },
+                            {
+                                titulo: 'Crivex — Copiloto SaaS de IA para Licitações Públicas (Autoral)',
+                                badge: 'Destaque · IA & SaaS',
+                                destaque: true,
+                                link: '',
+                                linkLabel: 'Repositório privado',
+                                descricao: `Copiloto SaaS B2B desenvolvido para leitura, auditoria jurídica/técnica, cálculo de elegibilidade (Fit Score), Radar de Riscos (TCU), minutas de impugnação e geração de propostas comerciais sob a Lei Federal nº 14.133/2021.\n• Engenharia de IA aplicada: Chat RAG Híbrido (BM25 + embeddings + Reciprocal Rank Fusion) com citações por página/item e extração documental via Google Gemini 2.5 Flash com fallback determinístico\n• Pipeline documental multi-arquivo (PDF via PyMuPDF, fallback para Tesseract OCR, DOCX/DOC) com chunking semântico e mascaramento automático de CPFs em conformidade com a LGPD\n• Observabilidade e qualidade de IA: traces integrados ao Langfuse, feedback humano, gate automatizado de EvalOps (groundedness, recall e custo) e suíte com 86 testes automatizados\n• Arquitetura SaaS multi-tenant com 5 papéis RBAC, JWT, rate limiting, storage Local/S3 (AWS/R2) e Docker Compose — construído de ponta a ponta com workflows de agentes de IA (agents, rules e skills)\n• Tecnologias: Python · PostgreSQL / pgvector · Google Gemini · RAG Híbrido · Langfuse · EvalOps · PyMuPDF · Tesseract OCR · Docker Compose · S3/R2`
+                            },
+                            {
                                 titulo: 'Java - Usuários API — Spring Boot + JWT (Autoral)',
                                 link: 'https://github.com/eduardohacarvalho/Projetos-Java/tree/08fcfb948ae8f67a5db4f81d635c6d4064e36f5f/usuarios-api',
                                 descricao: `API REST autoral desenvolvida para gestão de usuários e tarefas com segurança robusta.\n• Autenticação e autorização via Spring Security e JWT (JSON Web Tokens)\n• CRUD completo de tarefas vinculadas exclusivamente ao usuário autenticado\n• Arquitetura em camadas com DTOs, Lombok e tratamento global de exceções (@ControllerAdvice)\n• Banco de dados PostgreSQL e persistência com Spring Data JPA\n• Tecnologias: Java 17 · Spring Boot · Spring Security · JWT · PostgreSQL · Maven`
@@ -417,18 +437,18 @@
                         btnRepo: 'Access repository',
                         btnCv: 'Download CV',
                         btnCvDownload: 'Download Resume (PDF)',
-                        sobreP1: 'I am <strong>Eduardo Henrique Alves de Carvalho</strong>, currently focused on transitioning to a <strong>Junior Java / Backend Developer</strong> role. I combine a solid Business Administration background from the University of Pernambuco (UPE) with practical IT specializations. To deepen my technical expertise, I am pursuing a Postgraduate degree in Software Engineering (Anhanguera), a Technical Degree in Web Development (SENAI PE), and participating in Porto Digital\'s Tech Residency.',
-                        sobreP2: 'My solid background in corporate management, contract administration, and process optimization at Sebrae/PE gives me a unique advantage in understanding business requirements and architecting effective software solutions. Technically, my focus is on building RESTful APIs with Spring Boot, integrating relational and NoSQL databases, and applying clean code principles.',
+                        sobreP1: 'I am <strong>Eduardo Henrique Alves de Carvalho</strong>, a <strong>Full Stack / Backend Java Developer</strong> focused on <strong>AI Agent-Assisted Software Engineering</strong>. I combine a solid Business Administration background from the University of Pernambuco (UPE) with hands-on IT specializations: a Postgraduate degree in Software Engineering (Anhanguera), a Technical Degree in Web Development (SENAI PE), and Porto Digital\'s Tech Residency.',
+                        sobreP2: 'My prior experience in corporate management, public procurement, contracts, and process optimization at Sebrae/PE and UPE enables me to translate real business problems into scalable architectures. In software engineering, I integrate <strong>AI agents end-to-end across the development lifecycle</strong> and build <strong>applied AI products (RAG, LLMs, and EvalOps)</strong> — combining Java/Spring Boot, Python, PostgreSQL, and Web Frontend in robust deliveries such as the <strong>CLYO</strong> platform and the <strong>Crivex</strong> SaaS.',
                         stacks: [
-                            { categoria: 'Languages & Frameworks', itens: ['Java 17', 'Python', 'Spring Boot', 'Spring Data JPA', 'Hibernate', 'Spring Security'] },
-                            { categoria: 'Web Development', itens: ['HTML5', 'CSS3', 'Bootstrap', 'Vue.js (Basic)'] },
-                            { categoria: 'Security & Auth', itens: ['JWT (JSON Web Token)', 'Spring Security'] },
-                            { categoria: 'Databases', itens: ['PostgreSQL', 'MySQL', 'MongoDB', 'H2 Database'] },
-                            { categoria: 'Build & Dependency Management', itens: ['Maven'] },
-                            { categoria: 'Tools & Version Control', itens: ['Git', 'GitHub', 'Postman', 'Docker (Basic)'] }
+                            { categoria: 'AI & Agentic Engineering', itens: ['AI Agent-Assisted Development', 'Hybrid RAG (BM25 + Embeddings)', 'Google Gemini', 'Langfuse & EvalOps', 'Prompt & Context Engineering', 'AI-Driven Architecture, Tests & Docs'] },
+                            { categoria: 'Languages & Frameworks', itens: ['Java 17 / 21', 'Python', 'Spring Boot', 'Spring Data JPA', 'Hibernate', 'Spring Security'] },
+                            { categoria: 'Web Development', itens: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'Bootstrap', 'Vue.js (Basic)'] },
+                            { categoria: 'Security & Auth', itens: ['JWT (JSON Web Token)', 'Spring Security', 'RBAC & Multi-Tenant', 'Rate Limiting (Bucket4j & Caffeine)', 'Cloudflare Turnstile'] },
+                            { categoria: 'Databases', itens: ['PostgreSQL / pgvector', 'MySQL', 'MongoDB', 'H2 Database'] },
+                            { categoria: 'Infrastructure, Build & Docs', itens: ['Maven', 'Docker & Docker Compose', 'Nginx', 'S3 / R2 Storage', 'OpenAPI / Swagger', 'Git & GitHub', 'Postman'] }
                         ],
                         softSkills: [
-                            'Assertive Communication', 'Business & Process Mindset', 'Teamwork', 
+                            'Technical Leadership (Tech Lead)', 'AI-Assisted Engineering', 'Assertive Communication', 'Business & Process Mindset', 'Teamwork', 
                             'Problem Solving', 'Proactivity', 'Analytical Thinking', 'Resilience', 'Adaptability'
                         ],
                         formacaoAcademica: [
@@ -508,6 +528,22 @@
                             }
                         ],
                         projetosDev: [
+                            {
+                                titulo: 'CLYO — Mundo SENAI Digital Passport (Fullstack & Tech Lead)',
+                                badge: 'Featured · Production & AI',
+                                destaque: true,
+                                link: 'https://youtu.be/PbmAHX9ZSv8',
+                                linkLabel: 'Watch demo',
+                                descricao: `Official web platform built to digitalize the attendee journey for 5,000–10,000 participants at Mundo SENAI (Recife, Brazil), replacing paper passports with real-time check-ins and gamified circuits.\n• Role as Fullstack Engineer & Tech Lead: end-to-end architecture, PostgreSQL data modeling, API/Frontend integration, eligibility calculation engine, and core passport business rules\n• Development accelerated with AI agents across architecture refinement, code refactoring, automated tests (JUnit 5/MockMvc), API integration guides, and administrative documentation\n• Browser-based QR Code check-in with server-side time-window validation, duplicate prevention, and real-time progress tracking across thematic circuits\n• Real-time Admin Dashboard & Support Desk featuring live metrics, manual contingency check-ins, audit logs, report exports, and LGPD compliance\n• Security & scale: Spring Security + JWT (USER, STAFF, and ADMIN roles), Bucket4j + Caffeine rate limiting, Cloudflare Turnstile, SMTP password recovery, Docker Compose, and Nginx\n• Tech Stack: Java 21 · Spring Boot · Spring Security · JWT · PostgreSQL · Bucket4j · Swagger/OpenAPI · Docker Compose · Nginx · HTML5/CSS3/JS`
+                            },
+                            {
+                                titulo: 'Crivex — AI SaaS Copilot for Public Tenders (Personal)',
+                                badge: 'Featured · AI & SaaS',
+                                destaque: true,
+                                link: '',
+                                linkLabel: 'Private repository',
+                                descricao: `B2B SaaS copilot built for reading, legal/technical auditing, eligibility scoring (Fit Score), TCU Risk Radar, challenge drafts, and commercial proposal generation under Brazilian Public Procurement Law (14.133/2021).\n• Applied AI engineering: Hybrid RAG Chat (BM25 + embeddings + Reciprocal Rank Fusion) with page/item citations and document extraction powered by Google Gemini 2.5 Flash with deterministic fallback\n• Multi-file document pipeline (PDF via PyMuPDF, Tesseract OCR fallback, DOCX/DOC) featuring semantic chunking and automatic CPF masking for LGPD compliance\n• AI observability & quality: traces integrated with Langfuse, human feedback loop, automated EvalOps gate (groundedness, recall, and cost), and an 86-test automated suite\n• Multi-tenant SaaS architecture with 5 RBAC roles, JWT, rate limiting, Local/S3 (AWS/R2) storage, and Docker Compose — built end-to-end using agentic AI workflows (agents, rules, and skills)\n• Tech Stack: Python · PostgreSQL / pgvector · Google Gemini · Hybrid RAG · Langfuse · EvalOps · PyMuPDF · Tesseract OCR · Docker Compose · S3/R2`
+                            },
                             {
                                 titulo: 'Java - Users API — Spring Boot + JWT (Personal)',
                                 link: 'https://github.com/eduardohacarvalho/Projetos-Java/tree/08fcfb948ae8f67a5db4f81d635c6d4064e36f5f/usuarios-api',

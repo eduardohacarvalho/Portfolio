@@ -424,6 +424,34 @@ ul.simple-list li::before {
     box-shadow: var(--shadow-md);
 }
 
+.project-card.featured {
+    border-color: var(--badge-border);
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.07) 0%, rgba(11, 15, 25, 0.5) 100%);
+}
+
+.project-card.featured:hover {
+    border-color: var(--accent-color);
+}
+
+.project-title-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.project-badge {
+    background-color: var(--badge-bg);
+    border: 1px solid var(--badge-border);
+    color: var(--badge-text);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
 .project-header {
     display: flex;
     justify-content: space-between;
@@ -439,7 +467,8 @@ ul.simple-list li::before {
     font-size: 1.05rem;
 }
 
-a.btn-link {
+a.btn-link,
+.btn-link {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
@@ -458,6 +487,13 @@ a.btn-link:hover {
     background-color: var(--accent-color);
     color: var(--bg-color);
     border-color: var(--accent-color);
+}
+
+.btn-link-static {
+    color: var(--text-secondary);
+    border-color: var(--border-highlight);
+    background-color: rgba(148, 163, 184, 0.08);
+    cursor: default;
 }
 
 .project-desc {
@@ -555,17 +591,355 @@ footer {
     color: var(--accent-color);
 }
 
-@media (max-width: 640px) {
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 10mm 12mm;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    html,
+    body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10pt;
+        line-height: 1.4;
+        padding-bottom: 0 !important;
+    }
+
     header {
-        padding: 1rem;
+        position: static !important;
+        background: #ffffff !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border-bottom: 2px solid #0284c7 !important;
+        padding: 0 0 0.5rem 0 !important;
+        margin-bottom: 0.85rem !important;
+        justify-content: flex-start !important;
+    }
+
+    header h1 {
+        color: #0f172a !important;
+        font-size: 17pt !important;
+    }
+
+    header h1 span {
+        color: #0284c7 !important;
+    }
+
+    nav,
+    .lang-switch,
+    footer,
+    .contact-arrow {
+        display: none !important;
+    }
+
+    main {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
     }
 
     section {
-        padding: 1.5rem;
+        background: #ffffff !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin-bottom: 0.9rem !important;
+        break-inside: auto;
+        page-break-inside: auto;
     }
 
+    h2 {
+        color: #0f172a !important;
+        font-size: 12pt !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+        padding-bottom: 0.3rem !important;
+        margin-bottom: 0.6rem !important;
+        margin-top: 0 !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+    }
+
+    h2::before {
+        background-color: #0284c7 !important;
+        height: 13px !important;
+    }
+
+    section h2 + h2,
+    h2[style*="margin-top"] {
+        margin-top: 0.9rem !important;
+    }
+
+    /* 1. Sobre mim */
     .profile-container {
-        flex-direction: column;
-        align-items: flex-start;
+        flex-direction: row !important;
+        align-items: center !important;
+        flex-wrap: nowrap !important;
+        gap: 1.1rem !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .profile-img {
+        width: 98px !important;
+        height: 98px !important;
+        min-width: 98px !important;
+        min-height: 98px !important;
+        border-color: #0284c7 !important;
+        box-shadow: none !important;
+    }
+
+    .profile-text {
+        min-width: 0 !important;
+    }
+
+    .profile-text p {
+        color: #334155 !important;
+        font-size: 9.2pt !important;
+        margin-bottom: 0.4rem !important;
+    }
+
+    .profile-text strong {
+        color: #0f172a !important;
+    }
+
+    /* 2. Stacks */
+    .stacks-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.55rem !important;
+    }
+
+    .stack-card {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 0.55rem 0.7rem !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .stack-card h3 {
+        color: #0f172a !important;
+        font-size: 9.2pt !important;
+        margin-bottom: 0.38rem !important;
+        break-after: avoid !important;
+    }
+
+    .tags-container {
+        gap: 0.3rem !important;
+    }
+
+    #soft-skills .tags-container {
+        margin-bottom: 0.85rem !important;
+    }
+
+    .tag {
+        background: #e0f2fe !important;
+        border: 1px solid #bae6fd !important;
+        color: #0369a1 !important;
+        font-size: 7.8pt !important;
+        padding: 0.14rem 0.42rem !important;
+    }
+
+    /* 3. Projetos */
+    .project-card {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 6px !important;
+        padding: 0.65rem 0.8rem !important;
+        margin-bottom: 0.55rem !important;
+        box-shadow: none !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .project-card.featured {
+        background: #f0f9ff !important;
+        border-color: #0284c7 !important;
+    }
+
+    .project-header {
+        flex-wrap: nowrap !important;
+        align-items: flex-start !important;
+        margin-bottom: 0.35rem !important;
+        gap: 0.5rem !important;
+        break-after: avoid !important;
+    }
+
+    .project-title-group {
+        gap: 0.4rem !important;
+        min-width: 0 !important;
+    }
+
+    .project-title {
+        color: #0f172a !important;
+        font-size: 9.6pt !important;
+    }
+
+    .project-badge {
+        background: #e0f2fe !important;
+        border-color: #7dd3fc !important;
+        color: #0369a1 !important;
+        font-size: 6.8pt !important;
+        padding: 0.1rem 0.4rem !important;
+    }
+
+    a.btn-link,
+    .btn-link {
+        color: #0284c7 !important;
+        border-color: #7dd3fc !important;
+        font-size: 7.8pt !important;
+        padding: 0.15rem 0.48rem !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+    }
+
+    .btn-link-static {
+        color: #475569 !important;
+        border-color: #cbd5e1 !important;
+        background-color: #f1f5f9 !important;
+    }
+
+    .project-desc {
+        color: #334155 !important;
+        font-size: 8.6pt !important;
+        line-height: 1.4 !important;
+    }
+
+    /* 4. Experiência */
+    .experience-item {
+        margin-bottom: 0.5rem !important;
+        padding-bottom: 0.45rem !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .experience-item:last-child {
+        border-bottom: none !important;
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    .exp-title {
+        color: #0f172a !important;
+        font-size: 9.6pt !important;
+        margin-bottom: 0.1rem !important;
+    }
+
+    .exp-company {
+        color: #475569 !important;
+    }
+
+    .exp-period {
+        color: #64748b !important;
+        font-size: 8.2pt !important;
+        margin-bottom: 0.2rem !important;
+    }
+
+    .exp-desc {
+        color: #334155 !important;
+        font-size: 8.7pt !important;
+        line-height: 1.38 !important;
+    }
+
+    /* 5. Listas (Formação & Marketing) */
+    ul.simple-list {
+        gap: 0.32rem !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    ul.simple-list li {
+        color: #334155 !important;
+        font-size: 8.7pt !important;
+        padding-left: 0.95rem !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    ul.simple-list li::before {
+        background-color: #0284c7 !important;
+        top: 0.45rem !important;
+        width: 5px !important;
+        height: 5px !important;
+    }
+
+    .list-item-title {
+        color: #0f172a !important;
+    }
+
+    /* 6. Soft Skills & Idiomas */
+    #soft-skills {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .languages-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.55rem !important;
+    }
+
+    .language-card {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 0.5rem 0.7rem !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .language-card .lang-title {
+        color: #0f172a !important;
+        font-size: 9.2pt !important;
+    }
+
+    .language-card .lang-level {
+        color: #0284c7 !important;
+        font-size: 8.2pt !important;
+    }
+
+    /* 7. Contato */
+    #contato {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        margin-bottom: 0 !important;
+    }
+
+    .contacts-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.55rem !important;
+    }
+
+    .contact-card {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 0.5rem 0.7rem !important;
+        box-shadow: none !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .contact-icon-wrapper {
+        background: #e0f2fe !important;
+        border-color: #bae6fd !important;
+        color: #0284c7 !important;
+        width: 28px !important;
+        height: 28px !important;
+        min-width: 28px !important;
+    }
+
+    .contact-label {
+        color: #64748b !important;
+        font-size: 7.2pt !important;
+    }
+
+    .contact-value {
+        color: #0f172a !important;
+        font-size: 8.5pt !important;
     }
 }
